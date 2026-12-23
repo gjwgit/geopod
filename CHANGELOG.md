@@ -20,8 +20,8 @@ then please show some ❤️ and tap on the star at
 
 ## 1.1 Migrate to using Copier for Templates
 
-+ Login page at start up once a Pod has been used, else straight in [1.1.4 20261223 gjw]
-+ Move to material_ui with solidui 2.1.3, flutter_markdown_plus [1.1.3 20261223 gjw]
++ Login page at start up only once a Pod has been used [1.1.4 20261223 gjw]
++ Move to material_ui, solidui 2.1.3, flutter_markdown_plus [1.1.3 20261223 gjw]
 + Note at start up when a previous Pod login has expired [1.1.2 20261223 gjw]
 + Drop saveFile options deprecated in file_picker 13.3 [1.1.1 20261101 gjw]
 + Move to copier [1.1.0 20261101 gjw]

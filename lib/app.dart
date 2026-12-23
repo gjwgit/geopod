@@ -38,6 +38,7 @@ import 'package:geopod/constants/app.dart';
 import 'package:geopod/services/map_settings_service.dart';
 import 'package:geopod/services/media/media_pod_service.dart';
 import 'package:geopod/services/places_service.dart';
+import 'package:geopod/widgets/session_expired_dialog.dart';
 
 /// The root application widget.
 ///
@@ -124,6 +125,12 @@ class _StartupPreloaderState extends State<_StartupPreloader> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(preloadMapSettings());
+
+      // 20261223 gjw As in InnerPod, RadioPod, PhotoPod and RoloPod, note at
+      // start up when a previous login has since expired, rather than leave
+      // the login screen to explain it.
+
+      if (mounted) unawaited(noteExpiredSession(context));
     });
   }
 

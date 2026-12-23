@@ -35,6 +35,7 @@ import 'package:geopod/app.dart';
 import 'package:geopod/app_scaffold.dart';
 import 'package:geopod/constants/app.dart';
 import 'package:geopod/services/places/encrypted_places_service.dart';
+import 'package:geopod/services/pod_login_record.dart';
 import 'package:geopod/utils/platform_io.dart'
     if (dart.library.html) 'package:geopod/utils/platform_web.dart';
 
@@ -119,5 +120,10 @@ void main() async {
   // The runApp() function takes the given Widget and makes it the root of the
   // widget tree.
 
-  runApp(const App());
+  // 20261223 gjw Skip the login page only on a device that has never been
+  // logged in to a Pod from GeoPod. See PodLoginRecord.
+
+  final skipLogin = !await PodLoginRecord.seen();
+
+  runApp(App(skipLogin: skipLogin));
 }

@@ -25,9 +25,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/widgets/map/marker_data.dart';
 import 'package:geopod/widgets/media/media_link_picker_dialog.dart';
@@ -185,9 +184,16 @@ class _MarkerDetailsSheetContent extends StatelessWidget {
                 Expanded(
                   child: MarkdownBody(
                     data: marker.description,
-                    styleSheet: MarkdownStyleSheet.fromTheme(
-                      Theme.of(context),
-                    ).copyWith(p: const TextStyle(fontSize: 14)),
+                    // 20261223 gjw Only the paragraph style is set, as in
+                    // RoloPod: MarkdownBody merges it over its own theme
+                    // defaults, and fromTheme takes flutter/material's
+                    // ThemeData, not material_ui's.
+
+                    styleSheet: MarkdownStyleSheet(
+                      p: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 14),
+                    ),
                   ),
                 ),
               ],

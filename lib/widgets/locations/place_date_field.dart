@@ -23,7 +23,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the currently selected [value] (or "No date set"), with a Pick button
 /// that opens a date picker and a clear button when a date is set. Reports the

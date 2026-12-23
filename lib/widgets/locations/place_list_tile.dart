@@ -25,11 +25,10 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:gap/gap.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/models/place.dart';
 import 'package:geopod/services/navigation_service.dart'

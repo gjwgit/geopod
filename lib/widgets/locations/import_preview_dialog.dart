@@ -25,7 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/models/place.dart';
 import 'package:geopod/widgets/locations/edit_import_place_dialog.dart';

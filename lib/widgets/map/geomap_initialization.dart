@@ -14,9 +14,8 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_map/flutter_map.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Initialises animation controller and listeners for map widget.
 

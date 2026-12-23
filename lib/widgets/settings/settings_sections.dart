@@ -10,9 +10,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/services/map_settings_service.dart';
 import 'package:geopod/widgets/settings/color_picker_tile.dart';

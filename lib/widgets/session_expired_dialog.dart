@@ -25,8 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart' show getWebId, isUserLoggedIn;
 
 /// Whether this run of the app has already looked, so the note is made at

@@ -10,10 +10,9 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_map/flutter_map.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/widgets/map/marker_data.dart';
 import 'package:geopod/widgets/map/marker_details_sheet.dart';

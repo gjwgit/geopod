@@ -23,7 +23,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A wrap of FilterChips for selecting tags plus an "Add" action chip for
 /// entering a custom tag. Mirrors the tag layout used in papertrail.

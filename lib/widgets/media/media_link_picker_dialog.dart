@@ -25,7 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/models/media_item.dart';
 import 'package:geopod/services/media/builtin_media.dart';

@@ -10,9 +10,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'weather_chart_config.dart';
 import 'weather_chart_helpers.dart';

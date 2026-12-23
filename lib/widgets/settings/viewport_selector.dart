@@ -12,7 +12,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Predefined viewport presets for quick selection.
 

@@ -10,9 +10,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget displaying the min and max values of the data range with dates.
 

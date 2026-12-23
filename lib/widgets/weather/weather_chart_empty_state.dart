@@ -10,7 +10,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget displayed when there is no data available for the chart.
 

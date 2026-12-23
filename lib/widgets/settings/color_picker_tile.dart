@@ -12,7 +12,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A tile widget for displaying and selecting a colour.
 

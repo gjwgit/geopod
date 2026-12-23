@@ -12,8 +12,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart';
 
 /// Shows a dialog to prompt user for security key.

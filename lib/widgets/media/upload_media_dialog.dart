@@ -14,9 +14,8 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
-
 import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/models/media_item.dart';
 import 'package:geopod/services/media/media_pod_service.dart';

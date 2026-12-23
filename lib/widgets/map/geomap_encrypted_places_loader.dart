@@ -12,7 +12,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geopod/models/place.dart';
 import 'package:geopod/services/map_settings_service.dart';

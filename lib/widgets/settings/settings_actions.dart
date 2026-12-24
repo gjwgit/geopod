@@ -11,7 +11,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:solidpod/solidpod.dart';
 import 'package:solidui/solidui.dart';
 
 import 'package:geopod/services/debug_data_service.dart';

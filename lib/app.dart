@@ -30,8 +30,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:solidpod/solidpod.dart'
-    show isUserLoggedIn, registerLogoutCacheCallback;
+import 'package:solidpod/solidpod.dart' show registerLogoutCacheCallback;
 import 'package:solidui/solidui.dart';
 
 import 'package:geopod/app_scaffold.dart';
@@ -39,20 +38,13 @@ import 'package:geopod/constants/app.dart';
 import 'package:geopod/services/map_settings_service.dart';
 import 'package:geopod/services/media/media_pod_service.dart';
 import 'package:geopod/services/places_service.dart';
-import 'package:geopod/services/pod_login_record.dart';
 
 /// The root application widget.
 ///
 /// Uses SolidLogin from solidui for authentication UI.
 
 class App extends StatelessWidget {
-  const App({super.key, this.skipLogin = true});
-
-  /// Whether to go straight into the app at start-up, rather than show the
-  /// login page. A saved session that can be restored goes straight in
-  /// either way. See [PodLoginRecord].
-
-  final bool skipLogin;
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +65,16 @@ class App extends StatelessWidget {
     // app. Once a Pod has been used, a session that cannot be restored stops
     // at the login page instead, whose close button still goes into the app
     // without a Pod.
+    //
+    // 20261224 gjw solidui 2.3 now keeps the login record and decides this,
+    // with skipLogin left unset.
 
     final loginWidget = SolidLogin(
-      skipLogin: skipLogin,
+      // 20261224 gjw Names GeoPod's folder on the Pod and the record solidui
+      // keeps of a Pod login on this device. Unset, both fell back to the
+      // app's canonical name, which is also geopod, so neither changes.
+
+      appDirectory: 'geopod',
       image: const AssetImage('assets/images/app_image.png'),
       logo: const AssetImage('assets/images/app_icon.png'),
       title: appTitle.replaceAll(' - ', '\n'),
@@ -175,24 +174,7 @@ class _AppScaffoldWrapperState extends State<_AppScaffoldWrapper> {
       // pages don't produce spurious 404 responses before any media exists.
 
       unawaited(MediaPodService.ensureIndexFiles());
-
-      // 20261223 gjw This wrapper appears afresh after every login, so it is
-      // where a login is noticed and recorded. From then on, start-up shows
-      // the login page whenever the saved session cannot be restored.
-
-      unawaited(_recordLogin());
     });
-  }
-
-  /// Record a Pod login, should there be one. A login state that cannot be
-  /// found out records nothing.
-
-  Future<void> _recordLogin() async {
-    try {
-      if (await isUserLoggedIn()) await PodLoginRecord.note();
-    } on Object catch (e) {
-      debugPrint('[App] login state unknown: $e');
-    }
   }
 
   @override
